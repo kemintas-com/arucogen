@@ -16,7 +16,7 @@ OpenCV互換辞書向けの、単一HTMLで動作するArUcoマーカー生成�
 
 ### 日本語
 
-- 単一の `index.html` ファイルとして動作します。
+- 単一の`index.html`ファイルとして動作します。
 - ローカルブラウザで動作します。
 - ArUcoマーカーをSVGおよびPNGとして生成します。
 - サーバー、ビルド処理、外部CSS、外部JavaScriptは不要です。
@@ -48,7 +48,7 @@ This tool does not depend on that URL and can run locally from `index.html`.
 
 ### 日本語
 
-ブラウザで `index.html` を開きます。
+ブラウザで`index.html`を開きます。
 
 辞書を選択し、マーカーIDを入力します。
 マーカーは自動で更新され、SVGまたはPNGファイルとしてダウンロードできます。
@@ -66,7 +66,7 @@ https://kemintas-com.github.io/arucogen/
 ```
 
 この公開ページは利便性のための公開コピーです。
-このツールはURLに依存せず、`index.html` をローカルで開いても動作します。
+このツールはURLに依存せず、`index.html`をローカルで開いても動作します。
 
 ## Dictionaries / 辞書データ
 
@@ -93,7 +93,7 @@ The dictionary data is embedded in `index.html` so the tool can work without loa
 
 ### 日本語
 
-辞書データは `index.html` に埋め込まれているため、外部ファイルを読み込まずに動作します。
+辞書データは`index.html`に埋め込まれているため、外部ファイルを読み込まずに動作します。
 
 ## License / ライセンス
 
@@ -113,7 +113,7 @@ See `NOTICE` for third-party attribution and `THIRD_PARTY_LICENSES/OpenCV-Apache
 predefined ArUco dictionary dataはOpenCV由来の第三者データであり、Apache License 2.0に基づいて含めています。
 OpenCV 4.5.0以降はApache License 2.0で提供されています。
 
-第三者由来データの表記は `NOTICE`、Apache License 2.0本文は `THIRD_PARTY_LICENSES/OpenCV-Apache-2.0.txt` を確認してください。
+第三者由来データの表記は`NOTICE`、Apache License 2.0本文は`THIRD_PARTY_LICENSES/OpenCV-Apache-2.0.txt`を確認してください。
 
 ## Notes / 注意
 
