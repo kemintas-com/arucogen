@@ -20,53 +20,30 @@ OpenCV互換辞書向けの、単一HTMLで動作するArUcoマーカー生成�
 
 ## Usage / 使い方
 
-Open `index.html` in a browser.
+### Local file / ローカルファイル
 
-Select a dictionary and enter a marker ID.
-The marker updates automatically, and you can download it as an SVG or PNG file.
+1. Open `index.html` in a browser.
+2. Select a dictionary and enter a marker ID (0–999). The preview updates automatically.
+3. Download the marker as SVG or PNG.
 
-You can also try the hosted web version:
+ブラウザで`index.html`を開き、辞書を選んでマーカーID（0〜999）を入力します。自動で更新されるプレビューを確認し、SVGまたはPNG形式で保存します。
 
-```text
-https://kemintas.com/arucogen/
-```
+### Web versions / Web版
 
-Demo:
+The hosted pages are convenience copies. You can use the local file offline without either URL.
 
-```text
-https://kemintas-com.github.io/arucogen/
-```
+公開ページは利便性のためのコピーです。どちらのURLにも依存せず、ローカルのファイルだけでオフラインでも動作します。
 
-The hosted page is only a convenient public copy.
-This tool does not depend on that URL and can run locally from `index.html`.
-
-ブラウザで`index.html`を開きます。
-
-辞書を選択し、マーカーIDを入力します。
-マーカーは自動で更新され、SVGまたはPNGファイルとしてダウンロードできます。
-
-公開中のWeb版でも試すことができます:
-
-```text
-https://kemintas.com/arucogen/
-```
-
-デモ:
-
-```text
-https://kemintas-com.github.io/arucogen/
-```
-
-この公開ページは利便性のための公開コピーです。
-このツールはURLに依存せず、`index.html`をローカルで開いても動作します。
+- [Hosted version / 公開版](https://kemintas.com/arucogen/)
+- [GitHub Pages demo / デモ](https://kemintas-com.github.io/arucogen/)
 
 ## Dictionaries / 辞書データ
 
 This project includes predefined ArUco dictionary data derived from OpenCV.
-The initial version includes these OpenCV-compatible dictionaries:
+The following dictionaries are embedded in `index.html` for offline use.
 
 このプロジェクトには、OpenCV由来のpredefined ArUco dictionary dataが含まれます。
-初期版では、以下のOpenCV互換辞書を含みます:
+オフラインで使えるように、以下の辞書を`index.html`に埋め込んでいます。
 
 ```text
 DICT_4X4_1000
@@ -74,10 +51,6 @@ DICT_5X5_1000
 DICT_6X6_1000
 DICT_7X7_1000
 ```
-
-The dictionary data is embedded in `index.html` so the tool can work without loading external files.
-
-辞書データは`index.html`に埋め込まれているため、外部ファイルを読み込まずに動作します。
 
 ## License / ライセンス
 

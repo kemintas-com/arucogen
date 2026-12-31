@@ -4104,10 +4104,15 @@
 
     const svgNamespace = 'http://www.w3.org/2000/svg';
 
+    // Both renderers skip the outermost cells, leaving the quiet zone white.
+    // Coordinates here start at the black border, one cell in from each edge.
     function markerIsBlack(s, row, col) {
       const cells = s.markerSize + 4;
       // ArUco markers are rendered with a one-cell white quiet zone and a one-cell black border.
-      if (row === 1 || row === cells - 2 || col === 1 || col === cells - 2) return true;
+      if (
+        row === 1 || row === cells - 2 ||
+        col === 1 || col === cells - 2
+      ) return true;
       // DICTIONARIES stores only the inner markerSize x markerSize payload bits.
       return s.markers[s.markerId][(row - 2) * s.markerSize + (col - 2)] === 1;
     }
@@ -4122,6 +4127,7 @@
       const cells = s.markerSize + 4;
       const labelRows = s.showId ? 2 : 0;
       const height = cells + labelRows;
+      // The viewBox uses cells. Reserve label space below the square without shrinking it.
       const svgHeight = Math.round(s.pixelSize * height / cells);
       const svg = svgElement('svg', {
         xmlns: svgNamespace,
@@ -4138,7 +4144,13 @@
       for (let row = 1; row < cells - 1; row++) {
         for (let col = 1; col < cells - 1; col++) {
           if (markerIsBlack(s, row, col)) {
-            group.appendChild(svgElement('rect', { x: col, y: row, width: 1, height: 1, fill: 'black' }));
+            group.appendChild(svgElement('rect', {
+              x: col,
+              y: row,
+              width: 1,
+              height: 1,
+              fill: 'black'
+            }));
           }
         }
       }
@@ -4191,6 +4203,7 @@
       const labelRows = s.showId ? 2 : 0;
       // Draw the PNG directly on an integer cell grid to avoid anti-aliased cell edges.
       const moduleSize = Math.max(1, Math.floor(s.pixelSize / cells));
+      // Rounding down can make the PNG narrower than requested. Keep all cells square.
       const width = moduleSize * cells;
       const height = moduleSize * (cells + labelRows);
       const canvas = document.createElement('canvas');
@@ -4210,7 +4223,12 @@
       for (let row = 1; row < cells - 1; row++) {
         for (let col = 1; col < cells - 1; col++) {
           if (markerIsBlack(s, row, col)) {
-            context.fillRect(col * moduleSize, row * moduleSize, moduleSize, moduleSize);
+            context.fillRect(
+              col * moduleSize,
+              row * moduleSize,
+              moduleSize,
+              moduleSize
+            );
           }
         }
       }
